@@ -1,0 +1,24 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import { buildPositionedText } from '../js/parsers/pdf-extractor.js';
+import { extractLabDocument } from '../js/parsers/lab-parser.js';
+
+const pages = JSON.parse(fs.readFileSync(process.argv[2], 'utf8'));
+const text = pages.map((items, index) => `${buildPositionedText(items)}\nPage ${index + 1} of ${pages.length}`).join('\n\n');
+const parsed = extractLabDocument(text);
+const find = id => parsed.results.filter(row => row.markerId === id);
+assert.equal(parsed.metadata.collectionDate, '2026-03-29');
+assert.equal(parsed.metadata.reportedDate, '2026-03-30');
+assert.equal(parsed.results.length, 87);
+assert.equal(find('hba1c')[0]?.value, 5.5);
+assert.equal(find('ldl')[0]?.value, 128.6);
+assert.equal(find('vitamin-d')[0]?.value, 28.8);
+assert.equal(find('vitamin-b12')[0]?.value, 435);
+assert.equal(find('alt')[0]?.value, 21.7);
+assert.equal(find('crp')[0]?.value, 6.45);
+assert.equal(parsed.results.length, 87);
+assert.equal(parsed.results.filter(row => row.confidence === 'review').length, 2);
+assert.equal(parsed.results.filter(row => row.confidence === 'high').every(row => row.include), true);
+assert.equal(parsed.results.filter(row => row.confidence !== 'high').every(row => !row.include), true, 'rows without extracted units must require explicit approval');
+assert.equal(find('fasting-glucose').length, 2, 'separate fasting glucose values from different panels must not be silently merged');
+console.log(`PDF layout regression passed: ${parsed.results.length} result rows from ${pages.length} page layouts.`);

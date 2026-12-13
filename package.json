@@ -1,0 +1,9 @@
+{
+  "name": "deepaks-health-reports",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test:parser": "node tests/parser-regression.mjs",
+    "check": "sh tests/syntax-check.sh"
+  }
+}
