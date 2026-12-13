@@ -1,22 +1,18 @@
-# My Health Tracker — Foundation milestone
+# Deepak's Health Reports — Milestone 2
 
-This is the clean foundation for the local-first Personal Health Tracker.
+Mobile-first local report library and marker pinning foundation.
 
-## Included in this milestone
-- Responsive application shell and bottom navigation.
-- Dark/light/system theme preference persisted in IndexedDB.
-- IndexedDB database version 1 with stores for reports, markers, results, settings and metadata.
-- Dashboard counts read from IndexedDB.
-- Basic PWA manifest and service-worker offline shell.
-
-## Not implemented yet
-Report upload, PDF/OCR extraction, result review/save screens, marker trend charts, JSON backup/restore and CSV export are deliberately deferred to later tested milestones.
-
-## Privacy and storage
-Health data is designed to remain in the browser's IndexedDB. GitHub Pages serves static application files only. Clearing browser site data can erase local health records. Manual backup/restore is a required later milestone before production use.
+## Included
+- Four tabs: Dashboard, Markers, Upload, Settings.
+- Local report storage in IndexedDB as Blob/File data, with editable report date.
+- Reports Library: search, view, download, and delete original files.
+- Starter marker catalogue, category filtering, search, pin/unpin.
+- Pinned markers appear on Dashboard.
+- Marker detail view intentionally shows no fabricated graph data; verified result extraction is a later milestone.
+- Cache versioning and manual app refresh that does not delete IndexedDB.
 
 ## Deploy
-Upload the *contents* of this folder to the root of the existing GitHub repository. `index.html` must be at the repository root. Commit and wait for GitHub Pages to publish.
+Upload the contents of this folder into the repository root. Keep `index.html` at the root.
 
-## Local development
-Serve this folder over HTTP (for example, `python3 -m http.server 8000`) and open `http://localhost:8000`. ES modules and service workers should be tested over HTTP/HTTPS, not by opening `index.html` as a `file://` URL.
+## Current limitation
+This milestone stores dated original documents. It does not yet extract lab values from PDF/OCR, build result histories, or provide JSON backup/restore. Those are separate milestones.

@@ -67,3 +67,9 @@ export function closeDatabase() {
   if (dbPromise) dbPromise.then(db => db.close()).catch(() => {});
   dbPromise = undefined;
 }
+
+export async function deleteRecord(storeName, id) {
+  const db = await openDatabase();
+  if (!STORES.includes(storeName)) throw new Error(`Unknown store: ${storeName}`);
+  return new Promise((resolve, reject) => { const tx = db.transaction(storeName, 'readwrite'); tx.objectStore(storeName).delete(id); tx.oncomplete = () => resolve(); tx.onerror = () => reject(tx.error || new Error(`Could not delete from ${storeName}.`)); tx.onabort = () => reject(tx.error || new Error(`Delete from ${storeName} was cancelled.`)); });
+}
